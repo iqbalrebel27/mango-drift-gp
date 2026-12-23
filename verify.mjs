@@ -40,7 +40,14 @@ M.keys.gas=true; M.keys.right=true; M.keys.left=false; M.keys.drift=true;
 for(let i=0;i<110;i++)M.update(1/60,i/60);
 const chargeHeld=dp.charge; M.keys.drift=false; M.update(1/60,2);
 console.log('drift chargeHeld',chargeHeld.toFixed(2),'boostAfterRelease',dp.boost.toFixed(2));
-const ok=chargeHeld>0.6&&dp.boost>0.5&&M.COUNTS.racers===8&&M.COUNTS.items===6&&M.COUNTS.zones===6&&M.COUNTS.laps===3
+// second track builds and drives too
+M.buildTrack(1); M.resetRace(true);
+const t2len=M.TRACK_LEN; M.keys.gas=true; M.keys.left=false; M.keys.right=false; M.keys.drift=false;
+for(let i=0;i<600;i++)M.update(1/60,i/60);
+console.log('track2',M.TRACKS[1].name,'len',Math.round(t2len),'player s',Math.round(M.player().s));
+const ok=chargeHeld>0.6&&dp.boost>0.5&&M.COUNTS.racers===8&&M.COUNTS.items===8
+ &&M.COUNTS.zones===12&&M.COUNTS.tracks===2&&M.COUNTS.laps===3&&M.COUNTS.boxes===36
+ &&M.COUNTS.coins===90&&M.COUNTS.achievements===9&&M.player().s>200
  &&lapsSeen.size===3&&sawBoost&&(M.mode==='finish'||p.s>0);
 console.log(ok?'LOGIC_TEST_PASS':'LOGIC_TEST_FAIL');
 process.exit(ok?0:1);
